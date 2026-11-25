@@ -25,7 +25,7 @@ void setup() {
 }
 
 void loop() {
-  display_text("This is not a test", 2000);
+  display_text("ThisIsNotATest", 2000);
   //led_toggle(2000);
   //scanner();
 }
