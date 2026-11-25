@@ -10,6 +10,8 @@
             "includePath": [
                 "C:/Users/samba/OneDrive/Desktop/Code/CAP_DAILY/include",
                 "C:/Users/samba/OneDrive/Desktop/Code/CAP_DAILY/src",
+                "C:/Users/samba/OneDrive/Desktop/Code/CAP_DAILY/.pio/libdeps/esp32-s3-devkitc-1/LiquidCrystal_I2C",
+                "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                 "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                 "C:/Users/samba/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/qio_opi/include",
                 "C:/Users/samba/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/include/newlib/platform_include",
@@ -444,7 +446,6 @@
                 "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/WebServer/src",
                 "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                 "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/WiFiProv/src",
-                "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                 "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/Zigbee/src",
                 ""
             ],
@@ -453,6 +454,8 @@
                 "path": [
                     "C:/Users/samba/OneDrive/Desktop/Code/CAP_DAILY/include",
                     "C:/Users/samba/OneDrive/Desktop/Code/CAP_DAILY/src",
+                    "C:/Users/samba/OneDrive/Desktop/Code/CAP_DAILY/.pio/libdeps/esp32-s3-devkitc-1/LiquidCrystal_I2C",
+                    "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                     "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                     "C:/Users/samba/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/qio_opi/include",
                     "C:/Users/samba/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/include/newlib/platform_include",
@@ -887,7 +890,6 @@
                     "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/WebServer/src",
                     "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                     "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/WiFiProv/src",
-                    "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                     "C:/Users/samba/.platformio/packages/framework-arduinoespressif32/libraries/Zigbee/src",
                     ""
                 ]
