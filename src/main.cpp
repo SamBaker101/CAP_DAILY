@@ -46,7 +46,7 @@ void loop() {
   get_button_press();
   display_text("ThisIsNotATest", CYCLE_DELAY, 0);
 
-  sprintf(buffer, "%d   %d   %d", C_int, A_int, P_int);
+  sprintf(buffer, "%d   %d   %d          ", C_int, A_int, P_int);
   display_text(buffer, CYCLE_DELAY, 1);
   //led_toggle(2000);
   //scanner();
@@ -62,7 +62,7 @@ void get_button_press(){
   A_int += 1-A_State; //NC buttons, remove 1- if NO
   P_int += 1-P_State; //NC buttons, remove 1- if NO
 
-  if(1 - clear_state == 1){
+  if(1 - clear_state == 1){ //NC buttons, remove 1- if NO
     C_int = A_int = P_int = 0;
   }
 }
