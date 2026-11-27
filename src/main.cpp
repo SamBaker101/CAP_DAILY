@@ -14,6 +14,7 @@ LiquidCrystal_I2C lcd(I2C_ADDR, 16, 2);
 
 int C_int, A_int, P_int;
 
+void  get_button_press();
 void  led_toggle(int wait_time);                       //Blinky for build testing
 void  scanner();                                       //Get I2C Address
 void  display_text(char* input_str, int delay_time, int line);   //Display text to 1602 display
@@ -36,18 +37,23 @@ void setup() {
 
 void loop() {
   char buffer[100];
+  
+  get_button_press();
+  display_text("ThisIsNotATest", 100, 0);
+
+  sprintf(buffer, "%d   %d   %d", C_int, A_int, P_int);
+  display_text(buffer, 100, 1);
+  //led_toggle(2000);
+  //scanner();
+}
+
+void get_button_press(){
   int C_State = digitalRead(C_IN);
   int A_State = digitalRead(A_IN);
   int P_State = digitalRead(P_IN);
   C_int += 1-C_State; //NC buttons, remove 1- if NO
   A_int += 1-A_State; //NC buttons, remove 1- if NO
   P_int += 1-P_State; //NC buttons, remove 1- if NO
-
-  sprintf(buffer, "%d   %d   %d", C_int, A_int, P_int);
-  display_text("ThisIsNotATest", 500, 0);
-  display_text(buffer, 500, 1);
-  //led_toggle(2000);
-  //scanner();
 }
 
 void  display_text(char* input_str, int delay_time, int line){
