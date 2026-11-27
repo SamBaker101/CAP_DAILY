@@ -9,29 +9,36 @@
 
 LiquidCrystal_I2C lcd(I2C_ADDR, 16, 2);
 
+int C_int, A_int, P_int;
+
 void  led_toggle(int wait_time);                       //Blinky for build testing
 void  scanner();                                       //Get I2C Address
-void  display_text(char* input_str, int delay_time);   //Display text to 1602 display
+void  display_text(char* input_str, int delay_time, int line);   //Display text to 1602 display
 
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
   
-
   pinMode(LED, OUTPUT);
   Wire.begin(I2C_SDA, I2C_SCL);
+
   lcd.init();
   lcd.backlight();
+
+  C_int = A_int = P_int = 0;
 }
 
 void loop() {
-  display_text("ThisIsNotATest", 2000);
+  char buffer[100];
+  sprintf(buffer, "%d   %d   %d", C_int, A_int, P_int);
+  display_text("ThisIsNotATest", 500, 0);
+  display_text(buffer, 500, 1);
   //led_toggle(2000);
   //scanner();
 }
 
-void  display_text(char* input_str, int delay_time){
-  lcd.setCursor(0,0);
+void  display_text(char* input_str, int delay_time, int line){
+  lcd.setCursor(0, line);
   lcd.print(input_str);
   delay(delay_time);
 }
