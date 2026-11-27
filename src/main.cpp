@@ -2,10 +2,13 @@
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
-#define LED 48
-#define I2C_SDA 13
-#define I2C_SCL 12
-#define I2C_ADDR 0x27
+#define LED         48
+#define I2C_SDA     13
+#define I2C_SCL     12
+#define C_IN        11
+#define A_IN        10
+#define P_IN        9
+#define I2C_ADDR    0x27
 
 LiquidCrystal_I2C lcd(I2C_ADDR, 16, 2);
 
@@ -19,7 +22,10 @@ void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
   
-  pinMode(LED, OUTPUT);
+  pinMode(C_IN, INPUT_PULLUP);
+  pinMode(A_IN, INPUT_PULLUP);
+  pinMode(P_IN, INPUT_PULLUP);
+  
   Wire.begin(I2C_SDA, I2C_SCL);
 
   lcd.init();
@@ -30,6 +36,13 @@ void setup() {
 
 void loop() {
   char buffer[100];
+  int C_State = digitalRead(C_IN);
+  int A_State = digitalRead(A_IN);
+  int P_State = digitalRead(P_IN);
+  C_int += 1-C_State; //NC buttons, remove 1- if NO
+  A_int += 1-A_State; //NC buttons, remove 1- if NO
+  P_int += 1-P_State; //NC buttons, remove 1- if NO
+
   sprintf(buffer, "%d   %d   %d", C_int, A_int, P_int);
   display_text("ThisIsNotATest", 500, 0);
   display_text(buffer, 500, 1);
