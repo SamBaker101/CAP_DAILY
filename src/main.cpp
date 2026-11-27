@@ -8,7 +8,10 @@
 #define C_IN        11
 #define A_IN        10
 #define P_IN        9
+#define CLEAR_IN    8
 #define I2C_ADDR    0x27
+
+#define CYCLE_DELAY 50
 
 LiquidCrystal_I2C lcd(I2C_ADDR, 16, 2);
 
@@ -26,6 +29,8 @@ void setup() {
   pinMode(C_IN, INPUT_PULLUP);
   pinMode(A_IN, INPUT_PULLUP);
   pinMode(P_IN, INPUT_PULLUP);
+
+  pinMode(CLEAR_IN, INPUT_PULLUP);
   
   Wire.begin(I2C_SDA, I2C_SCL);
 
@@ -39,21 +44,27 @@ void loop() {
   char buffer[100];
   
   get_button_press();
-  display_text("ThisIsNotATest", 100, 0);
+  display_text("ThisIsNotATest", CYCLE_DELAY, 0);
 
   sprintf(buffer, "%d   %d   %d", C_int, A_int, P_int);
-  display_text(buffer, 100, 1);
+  display_text(buffer, CYCLE_DELAY, 1);
   //led_toggle(2000);
   //scanner();
 }
 
 void get_button_press(){
-  int C_State = digitalRead(C_IN);
-  int A_State = digitalRead(A_IN);
-  int P_State = digitalRead(P_IN);
+  int C_State     = digitalRead(C_IN);
+  int A_State     = digitalRead(A_IN);
+  int P_State     = digitalRead(P_IN);
+  int clear_state = digitalRead(CLEAR_IN);
+
   C_int += 1-C_State; //NC buttons, remove 1- if NO
   A_int += 1-A_State; //NC buttons, remove 1- if NO
   P_int += 1-P_State; //NC buttons, remove 1- if NO
+
+  if(1 - clear_state == 1){
+    C_int = A_int = P_int = 0;
+  }
 }
 
 void  display_text(char* input_str, int delay_time, int line){
