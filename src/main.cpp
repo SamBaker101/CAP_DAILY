@@ -16,6 +16,7 @@
 LiquidCrystal_I2C lcd(I2C_ADDR, 16, 2);
 
 int C_int, A_int, P_int;
+bool C_high, A_high, P_high, clear_high;
 
 int  get_button_press(int input_pin);                                         //Capture and process button presses 
 void  led_toggle(int wait_time);                                  //Blinky for build testing
@@ -38,6 +39,7 @@ void setup() {
   lcd.backlight();
 
   C_int = A_int = P_int = 0;
+  C_high = A_high = P_high = clear_high = 0;
 }
 
 void loop() {
@@ -59,7 +61,17 @@ void loop() {
 
 int get_button_press(int input_pin){
   int state     = digitalRead(input_pin);
-  return (1 - state);
+  int return_value = 0;
+  
+  //Set return value only on posedge of press
+  switch(input_pin) {
+    case(C_IN):       return_value = C_high     ? 0 : 1 - state; C_high      = 1 - state; break;
+    case(A_IN):       return_value = A_high     ? 0 : 1 - state; A_high      = 1 - state; break;
+    case(P_IN):       return_value = P_high     ? 0 : 1 - state; P_high      = 1 - state; break;
+    case(CLEAR_IN):   return_value = clear_high ? 0 : 1 - state; clear_high  = 1 - state; break;
+  }
+
+  return (return_value);
 }
 
 void  display_text(char* input_str, int delay_time, int line){
