@@ -52,7 +52,6 @@ void setup() {
 void loop() {
   char buffer[100];
 
-  display_text(display_str, CYCLE_DELAY, 0);
   if (get_button_press(C_IN) == 1){
     C_int ++;
     get_random_entry(display_str, C_list, C_list_length);
@@ -71,6 +70,8 @@ void loop() {
     strcpy(display_str, "               ");
   }
   sprintf(buffer, "%d   %d   %d          ", C_int, A_int, P_int);
+  
+  display_text(display_str, 0, 0);
   display_text(buffer, CYCLE_DELAY, 1);
   //led_toggle(2000);
   //scanner();

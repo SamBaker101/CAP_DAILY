@@ -36,7 +36,12 @@ void init_arrays(){
 //TODO: Add weighting
 void get_random_entry(char out_str[MAX_CHAR_LENGTH], Task* list, int list_length){
     int random_index = esp_random() % list_length;
-    strcpy(out_str, list[random_index].text);
+    int length = strlen(list[random_index].text);
+
+    for (int i = 0; i < 16; i++){
+        if (i < length) out_str[i] = list[random_index].text[i];
+        else out_str[i] = ' ';
+    }
 }
 
 #endif
