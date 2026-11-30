@@ -20,17 +20,23 @@ void get_random_entry(char out_str[MAX_CHAR_LENGTH], Task* list, int list_length
 
 
 void init_arrays(){
-    C_list[0] = {"Drawing", 10};
-    C_list[1] = {"Writing", 10};        
-    C_list_length = 2;
+    C_list_length = 0; 
+    C_list[C_list_length++] = {"Sketch", 10};
+    C_list[C_list_length++] = {"Write", 10}; 
+    C_list[C_list_length++] = {"Design", 10};        
 
-    A_list[0] = {"Math", 10};
-    A_list[1] = {"Spanish", 10};        
-    A_list_length = 2;
+    A_list_length = 0;
+    A_list[A_list_length++] = {"Math", 10};
+    A_list[A_list_length++] = {"Spanish", 10};        
+    A_list[A_list_length++] = {"Coding", 10};        
+    A_list[A_list_length++] = {"Electronics", 10};        
 
-    P_list[0] = {"Yoga", 10};
-    P_list[1] = {"Bike", 10};    
-    P_list_length = 2;
+    P_list_length = 0;
+    P_list[P_list_length++] = {"Yoga", 10};
+    P_list[P_list_length++] = {"Bike", 10};
+    P_list[P_list_length++] = {"Walk", 10};
+    P_list[P_list_length++] = {"Clean", 10};
+
 }
 
 //TODO: Add weighting
