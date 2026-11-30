@@ -12,6 +12,7 @@
 #define CLEAR_IN    8
 #define I2C_ADDR    0x27
 
+#define BUTTONS_NC  1
 #define CYCLE_DELAY 10
 
 LiquidCrystal_I2C lcd(I2C_ADDR, 16, 2);
@@ -78,15 +79,15 @@ void loop() {
 }
 
 int get_button_press(int input_pin){
-  int state     = digitalRead(input_pin);
+  int state     = BUTTONS_NC ? 1 - digitalRead(input_pin) : digitalRead(input_pin);
   int return_value = 0;
   
   //Set return value only on posedge of press
   switch(input_pin) {
-    case(C_IN):       return_value = C_high     ? 0 : 1 - state; C_high      = 1 - state; break;
-    case(A_IN):       return_value = A_high     ? 0 : 1 - state; A_high      = 1 - state; break;
-    case(P_IN):       return_value = P_high     ? 0 : 1 - state; P_high      = 1 - state; break;
-    case(CLEAR_IN):   return_value = clear_high ? 0 : 1 - state; clear_high  = 1 - state; break;
+    case(C_IN):       return_value = C_high     ? 0 : state; C_high      = state; break;
+    case(A_IN):       return_value = A_high     ? 0 : state; A_high      = state; break;
+    case(P_IN):       return_value = P_high     ? 0 : state; P_high      = state; break;
+    case(CLEAR_IN):   return_value = clear_high ? 0 : state; clear_high  = state; break;
   }
 
   return (return_value);
