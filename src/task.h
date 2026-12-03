@@ -24,18 +24,26 @@ void init_arrays(){
     C_list[C_list_length++] = {"Sketch", 10};
     C_list[C_list_length++] = {"Write", 10}; 
     C_list[C_list_length++] = {"Design", 10};        
+    C_list[C_list_length++] = {"Ink", 10};
+    C_list[C_list_length++] = {"Colour", 10};        
+
 
     A_list_length = 0;
     A_list[A_list_length++] = {"Math", 10};
     A_list[A_list_length++] = {"Spanish", 10};        
     A_list[A_list_length++] = {"Coding", 10};        
     A_list[A_list_length++] = {"Electronics", 10};        
+    A_list[A_list_length++] = {"Hardware", 10};
+    A_list[A_list_length++] = {"Physics", 10};        
 
     P_list_length = 0;
     P_list[P_list_length++] = {"Yoga", 10};
     P_list[P_list_length++] = {"Bike", 10};
     P_list[P_list_length++] = {"Walk", 10};
     P_list[P_list_length++] = {"Clean", 10};
+    P_list[P_list_length++] = {"Stretch", 10};
+    P_list[P_list_length++] = {"Strength", 10};
+    P_list[P_list_length++] = {"Jog", 10};
 
 }
 
