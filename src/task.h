@@ -1,7 +1,7 @@
 #ifndef TASK_STRUCTURE
 #define TASK_STRUCTURE
 
-#define DEBUG_TASK 1
+#define DEBUG_TASK 0
 
 #define MAX_ARRAY_LENGTH 10
 #define MAX_CHAR_LENGTH  16
@@ -20,7 +20,7 @@ int C_list_length, A_list_length, P_list_length;
 void  init_arrays();
 void get_random_entry(char out_str[MAX_CHAR_LENGTH], Task* list, int list_length); //Get a random list Entry
 int  calculate_weights(Task* list, int list_length);
-int  walk_list(Task* list, int list_length);
+int  walk_list(Task* list, int target_weight, int list_length);
 
 void init_arrays(){
     C_list_length = 0; 
@@ -54,7 +54,7 @@ void init_arrays(){
 void get_random_entry(char out_str[MAX_CHAR_LENGTH], Task* list, int list_length){
     int total_weight = calculate_weights(list, list_length);
     int random_weight = esp_random() % total_weight;
-    int index = walk_list(list, random_weight);
+    int index = walk_list(list, random_weight, list_length);
     int length = strlen(list[index].text);
 
     for (int i = 0; i < 16; i++){
@@ -91,12 +91,12 @@ int calculate_weights(Task* list, int list_length){
     return total_weight;
 }
 
-int walk_list(Task* list, int target_weight){
+int walk_list(Task* list, int target_weight, int list_length){
     int i;
     for (i = 0; target_weight > 0; i ++){
         target_weight -= list[i].weight;
     }
-    return i - 1;
+    return i % list_length;
 }
 
 #endif
