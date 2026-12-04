@@ -1,6 +1,6 @@
 # CAP DAILY TRACKER
 ## Overview
-A productivity tool, The device will have three buttons each associated with an internally stored array of "Tasks". When a button is pressed a random task from the associated array will be displayed. A "Done" button will allow the display to be cleared.
+A productivity tool, The device has three buttons each associated with an internally stored array of "Tasks". When a button is pressed a random task from the associated array will be displayed. A "Done" button will allow the display to be cleared.
 
 Additionally three LEDs will be present to show if a task from each category has been completed. Initially a clear button will be used to clear these LEDs.
 

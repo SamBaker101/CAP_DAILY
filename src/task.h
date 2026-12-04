@@ -1,6 +1,8 @@
 #ifndef TASK_STRUCTURE
 #define TASK_STRUCTURE
 
+#define DEBUG_TASK 1
+
 #define MAX_ARRAY_LENGTH 10
 #define MAX_CHAR_LENGTH  16
 
@@ -17,7 +19,8 @@ int C_list_length, A_list_length, P_list_length;
 
 void  init_arrays();
 void get_random_entry(char out_str[MAX_CHAR_LENGTH], Task* list, int list_length); //Get a random list Entry
-
+int  calculate_weights(Task* list, int list_length);
+int  walk_list(Task* list, int list_length);
 
 void init_arrays(){
     C_list_length = 0; 
@@ -49,13 +52,51 @@ void init_arrays(){
 
 //TODO: Add weighting
 void get_random_entry(char out_str[MAX_CHAR_LENGTH], Task* list, int list_length){
-    int random_index = esp_random() % list_length;
-    int length = strlen(list[random_index].text);
+    int total_weight = calculate_weights(list, list_length);
+    int random_weight = esp_random() % total_weight;
+    int index = walk_list(list, random_weight);
+    int length = strlen(list[index].text);
 
     for (int i = 0; i < 16; i++){
-        if (i < length) out_str[i] = list[random_index].text[i];
+        if (i < length) out_str[i] = list[index].text[i];
         else out_str[i] = ' ';
     }
+
+    if (DEBUG_TASK == 1) {
+        Serial.println("Get Random Entry");
+        Serial.println(printf("total_weight    %d\n", total_weight));
+        Serial.println(printf("random_weight   %d\n", random_weight));
+        Serial.println(printf("index           %d\n", index));
+        Serial.println(printf("length          %d\n", length));
+        Serial.println(out_str);
+        Serial.println(" ");
+    }
+
+}
+
+int calculate_weights(Task* list, int list_length){
+    int total_weight = 0;
+    for (int i = 0; i < list_length; i ++){
+        total_weight += list[i].weight;
+
+        if (DEBUG_TASK == 1) {
+            Serial.println("Calculate Weights");
+            Serial.println(printf("total_weight    %d\n", total_weight));
+            Serial.println(printf("list_length     %d\n", list_length));
+            Serial.println(printf("i               %d\n\n", i));
+        }
+
+    }
+
+    return total_weight;
+}
+
+int walk_list(Task* list, int target_weight){
+    int i;
+    for (i = 0; target_weight > 0; i ++){
+        target_weight -= list[i].weight;
+    }
+    return i - 1;
 }
 
 #endif
